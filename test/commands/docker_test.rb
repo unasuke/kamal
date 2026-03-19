@@ -39,4 +39,8 @@ class CommandsDockerTest < ActiveSupport::TestCase
   test "refresh_session" do
     assert_equal "kill -HUP $PPID", @docker.refresh_session.join(" ")
   end
+
+  test "create_network" do
+    assert_equal "docker network create --ipv6 kamal", @docker.create_network.join(" ")
+  end
 end
